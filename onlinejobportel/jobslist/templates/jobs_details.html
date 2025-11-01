@@ -1,0 +1,376 @@
+{% extends "base.html" %} {% block self %}
+<!-- Header -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: "#3B82F6",
+          secondary: "#1E40AF",
+          accent: "#F59E0B",
+          success: "#10B981",
+          danger: "#EF4444",
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  .card-shadow {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+  .skill-tag {
+    transition: all 0.3s ease;
+  }
+  .skill-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+  .section-card {
+    transition: all 0.3s ease;
+  }
+  .section-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  }
+</style>
+
+<header class="gradient-bg text-white py-6">
+  <div class="container mx-auto px-4">
+    <h1 class="text-3xl font-bold text-center">Job Details</h1>
+    <p class="text-center mt-2 opacity-90">Complete Job Information</p>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="container mx-auto px-4 py-8">
+  {% for otr in job %}
+  <div class="max-w-4xl mx-auto">
+    <!-- Job Title & Company Section -->
+    <div class="section-card bg-white rounded-xl p-6 mb-6 card-shadow">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+        <div class="mb-4 md:mb-0">
+          <h2
+            class="text-2xl md:text-3xl font-bold text-gray-800 mb-2"
+          >
+            {{otr.Job_title}}
+          </h2>
+          <div class="flex items-center text-gray-600">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-6a1 1 0 00-1-1H9a1 1 0 00-1 1v6a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+            <span class="text-lg font-semibold"
+              >{{otr.Company_name}}</span
+            >
+          </div>
+        </div>
+        <div class="flex flex-col items-start md:items-end">
+          <span
+            class="bg-success text-white px-4 py-2 rounded-full text-sm font-semibold mb-2"
+            >Active</span
+          >
+          <span class="text-gray-500 text-sm">{{otr.Date}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Salary & Career Level Section -->
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div class="section-card bg-white rounded-xl p-6 card-shadow">
+        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+          <svg
+            class="w-6 h-6 mr-2 text-accent"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"
+            ></path>
+            <path
+              fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+          Salary Range
+        </h3>
+        <div class="text-2xl font-bold text-primary mb-2">
+          {{otr.Salary}}
+        </div>
+        <p class="text-gray-600">Per year + benefits</p>
+      </div>
+
+      <div class="section-card bg-white rounded-xl p-6 card-shadow">
+        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+          <svg
+            class="w-6 h-6 mr-2 text-accent"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+          Career Level
+        </h3>
+        <div class="text-2xl font-bold text-secondary mb-2">
+          {{otr.Required_career_level }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Gender Requirements -->
+    <div class="section-card bg-white rounded-xl p-6 mb-6 card-shadow">
+      <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+        <svg
+          class="w-6 h-6 mr-2 text-accent"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+        Gender Requirements
+      </h3>
+      <div class="flex flex-wrap gap-3">
+        <span
+          id="genderRequirement"
+          class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full font-semibold"
+          >{{otr.Is_there_a_gender_for_this_job}}</span
+        >
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="section-card bg-white rounded-xl p-6 mb-6 card-shadow">
+      <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+        <svg
+          class="w-6 h-6 mr-2 text-accent"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+        Required Skills
+      </h3>
+      <div id="skillsContainer" class="flex flex-wrap gap-3">
+        {{otr.Which_skills_are_required}}
+      </div>
+    </div>
+
+    <!-- Job Description Section -->
+    <div class="section-card bg-white rounded-xl p-6 mb-6 card-shadow">
+      <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+        <svg
+          class="w-6 h-6 mr-2 text-accent"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+        Job Description
+      </h3>
+      <div id="jobDescription" class="text-gray-700 leading-relaxed space-y-4">
+        {{otr.Job_decription}}
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      {% if not otr.user == user %}
+      <button
+      
+      class="bg-primary hover:bg-secondary text-white font-bold py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105"
+      >
+      <a href="{% url "job_client" otr.id%}">Apply Now</a>
+      {% endif %}
+      </button>
+      <button
+        onclick="saveJob()"
+        class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105"
+      >
+        Save Job
+      </button>
+      <button
+        onclick="shareJob()"
+        class="bg-accent hover:bg-yellow-600 text-white font-bold py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105"
+      >
+        Share Job
+      </button>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Sample job data
+  const jobData = {
+    title: "Senior Frontend Developer",
+    company: "TechCorp Solutions",
+    salary: "$80,000 - $120,000",
+    careerLevel: "Senior Level",
+    gender: "Equal Opportunity - All Genders Welcome",
+    skills: [
+      "React.js",
+      "JavaScript",
+      "TypeScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Node.js",
+      "Git",
+      "REST APIs",
+      "GraphQL",
+      "Redux",
+      "Next.js",
+      "Webpack",
+      "Jest",
+      "Figma",
+    ],
+    description: `
+                <p><strong>About the Role:</strong></p>
+                <p>We are seeking a talented Senior Frontend Developer to join our dynamic team. You will be responsible for creating exceptional user experiences and building scalable web applications using modern technologies.</p>
+                
+                <p><strong>Key Responsibilities:</strong></p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>Develop and maintain high-quality frontend applications using React.js and TypeScript</li>
+                    <li>Collaborate with UX/UI designers to implement pixel-perfect designs</li>
+                    <li>Optimize applications for maximum speed and scalability</li>
+                    <li>Write clean, maintainable, and well-documented code</li>
+                    <li>Mentor junior developers and conduct code reviews</li>
+                    <li>Stay up-to-date with the latest frontend technologies and best practices</li>
+                </ul>
+                
+                <p><strong>Requirements:</strong></p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>5+ years of experience in frontend development</li>
+                    <li>Strong proficiency in React.js, JavaScript, and TypeScript</li>
+                    <li>Experience with modern CSS frameworks (Tailwind CSS preferred)</li>
+                    <li>Knowledge of state management libraries (Redux, Zustand)</li>
+                    <li>Experience with testing frameworks (Jest, React Testing Library)</li>
+                    <li>Familiarity with version control systems (Git)</li>
+                    <li>Strong problem-solving skills and attention to detail</li>
+                </ul>
+                
+                <p><strong>What We Offer:</strong></p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>Competitive salary and comprehensive benefits package</li>
+                    <li>Flexible working hours and remote work options</li>
+                    <li>Professional development opportunities</li>
+                    <li>Modern office environment with latest technology</li>
+                    <li>Health insurance and retirement plans</li>
+                    <li>Annual performance bonuses</li>
+                </ul>
+            `,
+  };
+
+  // Function to populate job details
+  function populateJobDetails() {
+    // Update basic info
+    document.getElementById("jobTitle").textContent = jobData.title;
+    document.getElementById("companyName").textContent = jobData.company;
+    document.getElementById("salaryRange").textContent = jobData.salary;
+    document.getElementById("careerLevel").textContent = jobData.careerLevel;
+    document.getElementById("genderRequirement").textContent = jobData.gender;
+
+    // Populate skills
+    const skillsContainer = document.getElementById("skillsContainer");
+    skillsContainer.innerHTML = "";
+    jobData.skills.forEach((skill) => {
+      const skillTag = document.createElement("span");
+      skillTag.className =
+        "skill-tag bg-primary text-white px-4 py-2 rounded-full text-sm font-semibold cursor-pointer";
+      skillTag.textContent = skill;
+      skillsContainer.appendChild(skillTag);
+    });
+
+    // Populate job description
+    document.getElementById("jobDescription").innerHTML = jobData.description;
+  }
+
+  // Button functions
+  function applyForJob() {
+    alert("Apply functionality would redirect to application form");
+  }
+
+  function saveJob() {
+    alert("Job saved to your favorites!");
+  }
+
+  function shareJob() {
+    if (navigator.share) {
+      navigator.share({
+        title: jobData.title,
+        text: `Check out this job opportunity: ${jobData.title} at ${jobData.company}`,
+        url: window.location.href,
+      });
+    } else {
+      // Fallback for browsers that don't support Web Share API
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        alert("Job URL copied to clipboard!");
+      });
+    }
+  }
+
+  // Initialize the page
+  document.addEventListener("DOMContentLoaded", function () {
+    populateJobDetails();
+
+    // Add smooth scrolling for better UX
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute("href")).scrollIntoView({
+          behavior: "smooth",
+        });
+      });
+    });
+  });
+
+  // Add some interactive animations
+  document.addEventListener("DOMContentLoaded", function () {
+    // Animate cards on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px",
+    };
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, observerOptions);
+
+    // Observe all section cards
+    document.querySelectorAll(".section-card").forEach((card) => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(20px)";
+      card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+      observer.observe(card);
+    });
+  });
+</script>
+{% endfor %} {% endblock self %}

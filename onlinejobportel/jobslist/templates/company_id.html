@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block self %}
+
+<!--
+  This container will hold all the job cards.
+  It uses a responsive grid that shows:
+  - 1 column on small screens
+  - 2 columns on medium screens
+  - 3 columns on large screens
+-->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-8">
+
+    <!-- Django For Loop Starts Here -->
+    {% for job in querys %}
+    {% if job.user == user %}
+    <div class="job-card bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">{{ job.Company_name }}</h2>
+            <p class="text-lg text-gray-600 mb-6">{{job.Job_title}}</p>
+
+            <div class="flex justify-between items-center">
+                <!-- Candidates List Button -->
+                <!-- NOTE: Replace 'candidates_list_url_name' with your actual Django URL name -->
+                <a href="{% url "testing" job.id%}" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-300">
+                    Candidates
+                </a>
+
+                <!-- Delete Button -->
+                <!-- NOTE: Pass the job's primary key (or ID) to the JavaScript function -->
+               
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+    <!-- Django For Loop Ends Here -->
+
+</div>
+
+<!-- Corrected Delete Confirmation Modal -->
+<!-- The 'hidden' class is correctly applied here to ensure it is hidden by default. -->
+<div id="deleteModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg shadow-xl p-8 max-w-sm mx-auto">
+        <h3 class="text-xl font-bold text-center mb-4">Are you sure?</h3>
+        <p class="text-gray-600 text-center mb-6">Do you really want to delete this job listing? This action cannot be undone.</p>
+        <div class="flex justify-center space-x-4">
+            <button onclick="hideDeleteModal()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-6 rounded-lg">
+                Cancel
+            </button>
+            <!-- This form will submit the delete request -->
+            <form id="deleteForm" method="POST" action="">
+                {% csrf_token %}
+                <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-lg">
+                    Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Tailwind CSS and JavaScript -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    const deleteModal = document.getElementById('deleteModal' );
+    const deleteForm = document.getElementById('deleteForm');
+
+    // FIX: Force the modal to be hidden on page load to override browser state restoration
+    document.addEventListener('DOMContentLoaded', (event) => {
+        if (deleteModal) {
+            deleteModal.classList.add('hidden');
+        }
+    });
+
+    function showDeleteModal(jobId) {
+        // Set the form's action to the correct delete URL for this specific job
+        // IMPORTANT: Update this URL to match your Django URL pattern (e.g., /jobs/123/delete/)
+        deleteForm.action = `/jobs/${jobId}/delete/`;
+        deleteModal.classList.remove('hidden');
+    }
+
+    function hideDeleteModal() {
+        deleteModal.classList.add('hidden');
+    }
+
+    // Close the modal if the user clicks outside of it
+    window.onclick = function(event) {
+        if (event.target === deleteModal) {
+            hideDeleteModal();
+        }
+    }
+    
+</script>
+<br>
+
+<div class="flex justify-center items-center mt-12 space-x-4">
+  {% if minus %}
+  <button class="btn-hover bg-white text-purple-600 px-6 py-3 rounded-full font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300">
+    <a href="?page={{minus}}">← Back</a>
+  </button>
+  {% else %}
+  <button class="btn-hover bg-white text-purple-600 px-6 py-3 rounded-full font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300">
+    <a href="{% url "first_app_view" %}">← Back to cards</a>
+  </button>
+  {% endif %}
+
+  {% if plus %}
+  <button class="btn-hover bg-white text-purple-600 px-6 py-3 rounded-full font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300">
+    <a href="?page={{plus}}">Next →</a>
+  </button>
+  {% else %}
+  <button class="btn-hover bg-white text-purple-600 px-6 py-3 rounded-full font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300">
+    <a href="#">Next →</a>
+  </button>
+  {% endif %}
+        </div>
+
+<br>
+<br>
+<br>
+<br>
+{% endblock %}

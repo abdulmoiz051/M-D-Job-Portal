@@ -1,0 +1,85 @@
+{% extends "base.html" %} {% block self %}
+<br />
+<br />
+<br />
+<div class="px-48">
+  <form method="POST">
+    {% csrf_token %}
+    {{form.as_p}}
+    <br />
+    <!-- Neon Glow Login Button -->
+    <button 
+    type="submit"
+    class="
+        group
+        inline-flex
+        items-center
+        justify-center
+        px-6
+        py-2.5
+        font-semibold
+        text-white
+        bg-indigo-600
+        rounded-lg
+        shadow-sm
+        transition-all
+        duration-200
+        ease-in-out
+        hover:bg-indigo-700
+        hover:scale-105
+        focus:outline-none
+        focus:ring-4
+        focus:ring-indigo-300
+        active:scale-100
+    "
+>
+    <!-- Lock Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+    </svg>
+    Login
+</button>
+<br>
+<br>
+<a href="{% url "password_reset" %}" class="
+    group
+    inline-flex
+    items-center
+    text-sm
+    font-medium
+    text-gray-500
+    transition-colors
+    duration-200
+    hover:text-gray-900
+    focus:outline-none
+">
+    <!-- Question Mark Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 text-gray-400 group-hover:text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    Forgot Password?
+</a>
+  </form>
+</div>
+<br />
+<br />
+<div class="mt-6 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+  <div class="flex items-center justify-center space-x-3">
+    <p class="text-gray-700">New to our platform?</p>
+    <a
+      href="{% url "register" %}"
+      class="text-sm font-bold text-white bg-gray-800 px-4 py-2 rounded-full shadow-sm transition-transform duration-200 hover:scale-105 hover:bg-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 focus:ring-offset-gray-50"
+    >
+      Create Account
+    </a>
+  </div>
+</div>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+{% endblock self %}

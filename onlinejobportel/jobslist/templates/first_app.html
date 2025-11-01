@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block self %}
+<div
+  class="w-full flex flex-col items-center justify-center"
+>
+  <div
+    class="w-11/12 md:w-8/12 xl:w-1/2 h-auto p-5 rounded-3xl bg-white flex flex-col"
+  >
+    <!-- First section (search bar container) -->
+     <form action="Search" method="GET">
+       <section class="w-full h-10 flex items-center">
+         <!-- Search icon container -->
+         <span class="w-10 h-full hidden md:flex items-center">
+           <i class="uil uil-search-alt text-xl text-blue-800"></i>
+          </span>
+          <!-- Input -->
+          <input
+          type="text"
+          class="w-full h-full font-medium md:pl-2 focus:outline-none searchInput"
+          placeholder="Search what you want ..." name="search" id="search"
+          />
+          <!-- Search button -->
+          <button
+          type='submit'
+          class="w-28 h-full bg-blue-800 flex justify-center items-center rounded-2xl text-white font-medium"
+          >
+          Search
+        </button>
+      </section>
+    </form>
+    <!-- Second section (results container) -->
+    <section
+      class="w-full h-auto hidden flex-col gap-y-2 mt-8 resultsContainer"
+    ></section>
+  </div>
+</div>
+<br>
+<br>
+ <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Typed.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen">
+
+  <header class="text-center">
+    <h1 class="mb-4 md:mt-4 text-4xl font-bold lg:text-7xl tracking-tight 
+               bg-clip-text">
+      M-D JOB PORTAL <span class="relative text-foreground"></span>
+    </h1>
+
+    <h2 class="text-2xl font-semibold mb-4 text-gray-800 md:text-3xl dark:text-white flex items-center justify-center">
+      Take 
+      <span class="text-primary mx-2" id="typed"></span>
+    </h2>
+  </header>
+
+  <script>
+    var typed = new Typed('#typed', {
+      strings: ["Internships", "Jobs", "Remote jobs"], // Texts jo type honge
+      typeSpeed: 100,  // Typing speed
+      backSpeed: 50,   // Backspace speed
+      loop: true       // Repeat bar bar
+    });
+  </script>
+  {% for otr in query %}
+  {{otr.Skills}}
+  {% endfor %}
+<br>
+<br>
+<br>
+{% endblock self %}

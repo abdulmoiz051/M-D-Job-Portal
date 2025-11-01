@@ -1,0 +1,131 @@
+{% extends "base.html" %} {% block self %}
+<br>
+<br>
+<div class="container">
+  {% for otr in query %}
+  <div class="w-full max-w-lg p-6 sm:p-8 bg-white rounded-2xl shadow-lg">
+    <div class="flex items-center mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-800">Account Details</h2>
+        <p class="mt-1 text-sm text-gray-500">
+          Your account information from our records.
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-5">
+      <!-- Username Display -->
+      <div>
+        <label class="text-sm font-semibold text-gray-600">Username</label>
+        <div class="relative mt-1 flex items-center">
+          <div
+            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+          >
+            <svg
+              class="h-5 w-5 text-gray-400"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <!-- Use your Django template tag for the username here -->
+          <p
+            class="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-4 py-3 text-gray-700 font-medium"
+          >
+            {{ otr.user.username }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Email Display -->
+      <div>
+        <label class="text-sm font-semibold text-gray-600">Email Address</label>
+        <div class="relative mt-1 flex items-center">
+          <div
+            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+          >
+            <svg
+              class="h-5 w-5 text-gray-400"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
+              />
+              <path
+                d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"
+              />
+            </svg>
+          </div>
+          <!-- Use your Django template tag for the email here -->
+          <p
+            id="email-display"
+            class="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-12 py-3 text-gray-700 font-medium"
+          >
+            {{ otr.user.email }}
+          </p>
+          <button
+            id="copy-button"
+            class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+            title="Copy email"
+          >
+            <svg
+              class="h-5 w-5 text-gray-400 hover:text-blue-600 transition-colors"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+              />
+            </svg>
+          </button>
+        </div>
+        <p id="copy-feedback" class="mt-2 text-xs text-green-600 hidden">
+          Email copied to clipboard!
+        </p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <script>
+    const copyButton = document.getElementById("copy-button");
+    const emailDisplay = document.getElementById("email-display");
+    const copyFeedback = document.getElementById("copy-feedback");
+
+    copyButton.addEventListener("click", () => {
+      // Get the text content, trimming whitespace
+      const emailText = emailDisplay.textContent.trim();
+
+      // Use the Clipboard API to copy the text
+      navigator.clipboard
+        .writeText(emailText)
+        .then(() => {
+          // Show feedback message
+          copyFeedback.classList.remove("hidden");
+
+          // Hide the message after 2 seconds
+          setTimeout(() => {
+            copyFeedback.classList.add("hidden");
+          }, 2000);
+        })
+        .catch((err) => {
+          console.error("Failed to copy email: ", err);
+        });
+    });
+  </script>
+</div>
+<br>
+{% endblock self %}

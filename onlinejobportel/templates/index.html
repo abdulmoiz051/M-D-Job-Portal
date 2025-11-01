@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-D JOB PORTAL - Welcome</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /*
+         We use a style block for the complex background animation
+         as it's cleaner than putting it all in inline styles.
+        */
+        .background-animate {
+            background: linear-gradient(-45deg, #e0e7ff, #c7d2fe, #a5b4fc, #818cf8);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Simple fade-in animation for elements */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-up {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        /* Staggered animation delays */
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+    </style>
+</head>
+<body class="background-animate">
+
+    <!-- Main Container -->
+    <div class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
+        
+        <!-- Content Box -->
+        <div class="text-center p-6">
+            
+            <!-- Main Heading -->
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold text-gray-800 tracking-tighter fade-in-up" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">
+                M-D JOB PORTAL
+            </h1>
+            
+            <!-- Subheading -->
+            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto fade-in-up delay-1">
+                Your next career move is just a click away. Discover thousands of job opportunities tailored just for you.
+            </p>
+            
+            <!-- Get Started Button -->
+            <div class="mt-10 fade-in-up delay-2">
+                <button id="get-started-btn" class="px-8 py-4 bg-blue-600 text-white font-bold text-lg rounded-full shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                    <a href="{% url "first_app_view" %}">Get Started</a>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Optional: Footer text -->
+        <footer class="absolute bottom-5 text-center w-full fade-in-up delay-3">
+            <p class="text-sm text-gray-700/50">© 2025 moizdeveloper. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript to handle the button click
+        const getStartedButton = document.getElementById('get-started-btn');
+
+        
+        });
+    </script>
+
+</body>
+</html>

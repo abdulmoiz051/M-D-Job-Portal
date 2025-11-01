@@ -1,0 +1,7 @@
+media/
+static/
+__pycache__/
+migrations/
+.env
+db.sqlite3
+env/
